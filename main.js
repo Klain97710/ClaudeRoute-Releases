@@ -3,6 +3,40 @@
 (() => {
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
+  // The link opens the original QQ card if dialogs are unavailable.
+  const group = document.querySelector('.group-dialog');
+  const openGroup = document.querySelector('.community-open');
+  if (group && openGroup && typeof group.showModal === 'function') {
+    openGroup.setAttribute('aria-haspopup', 'dialog');
+    openGroup.addEventListener('click', (event) => {
+      if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      group.showModal();
+    });
+    group.addEventListener('click', (event) => {
+      if (event.target === group) group.close();
+    });
+    const number = group.querySelector('.group-id b');
+    const feedback = (button, message) => {
+      button.textContent = message;
+      clearTimeout(button.resetLabel);
+      button.resetLabel = setTimeout(() => { button.textContent = '复制群号'; }, 2000);
+    };
+    document.querySelectorAll('.group-copy').forEach((button) => {
+      button.hidden = false;
+      button.addEventListener('click', async () => {
+        try {
+          await navigator.clipboard.writeText(number.textContent);
+          feedback(button, '已复制');
+        } catch {
+          if (!group.open) group.showModal();
+          window.getSelection().selectAllChildren(number);
+          feedback(group.querySelector('.group-copy'), '请手动复制');
+        }
+      });
+    });
+  }
+
   /* Entrances: each marked element shows itself once it reaches the screen. */
   const targets = document.querySelectorAll('[data-reveal], .metro');
   if ('IntersectionObserver' in window) {

@@ -14,12 +14,38 @@
 <link rel="icon" type="image/png" sizes="48x48" href="assets/brand/favicon-48.png">
 <link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/serif-700.woff2" crossorigin>
-<link rel="stylesheet" href="styles.css">
+<link rel="stylesheet" href="styles.css?v=2">
 <script>document.documentElement.classList.add('js')</script>
-<script src="main.js" defer></script>
+<script src="main.js?v=2" defer></script>
 </head>
 <body>
 <a class="skip" href="#main">跳到正文</a>
+
+<aside class="community" aria-label="ClaudeRoute 使用交流群">
+  <a class="community-open" href="assets/qq-group.png" aria-label="放大 QQ 交流群二维码，群号 798711103" title="查看大图和加群方式">
+    <span class="community-label">QQ 交流群</span>
+    <span class="group-code"><img src="assets/qq-group.png" width="1284" height="2289" alt="QQ 交流群二维码"></span>
+    <span class="community-number">798711103</span>
+  </a>
+  <button type="button" class="btn btn--sm group-copy" hidden aria-live="polite">复制群号</button>
+</aside>
+
+<dialog class="group-dialog" aria-labelledby="group-title">
+  <form method="dialog"><button class="group-close" aria-label="关闭" autofocus>×</button></form>
+  <div class="group-ticket">
+    <div class="group-paper">
+      <p id="group-title"><img src="assets/brand/Signal-C.svg" width="24" height="24" alt="">ClaudeRoute 交流群</p>
+      <p>用 QQ 扫码加入群聊</p>
+      <span class="group-code"><img src="assets/qq-group.png" width="1284" height="2289" alt="ClaudeRoute 使用交流群二维码"></span>
+      <div class="perf" aria-hidden="true"></div>
+      <p class="group-id">QQ群号 <b>798711103</b></p>
+    </div>
+  </div>
+  <div class="group-actions">
+    <button type="button" class="btn group-copy" aria-live="polite">复制群号</button>
+    <a class="btn btn--ink" href="https://qm.qq.com/q/QhDpALC4sE" rel="noopener noreferrer" target="_blank">打开 QQ 加群</a>
+  </div>
+</dialog>
 
 <header class="top" id="top">
   <nav class="nav" aria-label="主导航">

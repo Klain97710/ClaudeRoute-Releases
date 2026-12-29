@@ -38,6 +38,7 @@
 
   /* frame: one centred column, panels share its edges */
   --maxw: 1200px;
+  --rail: 176px;
   --m: clamp(16px, 3vw, 40px);
   --side: max(var(--m), calc((100% - var(--maxw)) / 2));
   --pad: clamp(20px, 4vw, 56px);
@@ -86,6 +87,67 @@ h3 { font-family: var(--serif); font-weight: 700; font-size: var(--t-h3); line-h
 .textlink { position: relative; font-size: var(--t-ui); font-weight: 600; text-decoration: none; padding: 6px 0; }
 .textlink::after { content: ""; position: absolute; left: 0; right: 0; bottom: 2px; height: 2px; background: var(--accent); transform-origin: left; transition: transform 220ms var(--ease-out); }
 .textlink:hover::after { transform: scaleX(.6); }
+
+/* Community pass. Reserve the right rail only where it needs more room. */
+body { padding-right: clamp(0px, calc(var(--maxw) + 2 * var(--rail) - 100%), calc(var(--rail) - var(--m))); }
+.community {
+  position: fixed; z-index: 10; right: 16px; inset-block: 0; margin-block: auto; height: fit-content;
+  width: 144px; padding: 10px; border-radius: 18px; background: var(--soft); text-align: center;
+}
+.community-open { display: grid; gap: 7px; align-items: center; text-decoration: none; border-radius: 9px; }
+.community-label { font-size: 14px; font-weight: 650; }
+.community-label::before { content: ""; display: inline-block; width: 7px; height: 7px; background: var(--accent); border-radius: 50%; margin: 0 7px 2px 0; }
+.community-number { font-weight: 600; font-size: 15px; font-variant-numeric: tabular-nums; }
+.group-code {
+  display: block; position: relative; overflow: hidden; aspect-ratio: 1; border: 8px solid #fff;
+  background: #fff; border-radius: 10px;
+}
+/* Show the 852px code centred at (642,1185) on the original 1284 x 2289 QQ card. */
+.group-code img { position: absolute; width: 150%; height: 150%; left: -25%; top: -25%; max-width: none; object-fit: cover; object-position: 50% 54%; }
+.community-open:hover .community-label { color: var(--accent-text); }
+.community-open:hover .group-code { outline: 2px solid var(--accent); }
+.group-copy { cursor: pointer; border: 0; background: var(--soft); }
+.group-copy[hidden] { display: none; }
+.community .group-copy { width: 100%; margin-top: 8px; padding: 0 8px; font-size: 13px; color: var(--bg); background: var(--ink); }
+.group-copy:hover, .group-copy:focus-visible { color: var(--ink); background: var(--accent); }
+.group-dialog {
+  width: min(360px, 94vw); max-height: 94dvh; padding: 0; border: 0; border-radius: 24px;
+  color: var(--ink); background: var(--accent); text-align: center; overscroll-behavior: contain;
+}
+.group-dialog::backdrop { background: rgb(21 35 44 / 55%); }
+.group-close {
+  position: absolute; right: 4px; top: 4px; width: 40px; height: 40px; padding: 0; cursor: pointer;
+  border: 0; border-radius: 50%; background: transparent; font-size: 26px; line-height: 1;
+}
+.group-close:hover { background: var(--accent-tint); }
+.group-close:focus-visible { outline-color: var(--ink); outline-offset: -4px; }
+.group-ticket { --notch: var(--accent); background: var(--accent); padding: 24px; margin-top: 20px; border-radius: 22px; }
+.group-paper { border-radius: var(--r); background: #fff; padding: 20px 0 14px; color: var(--muted); font-size: 14px; }
+#group-title { display: flex; justify-content: center; align-items: center; gap: 8px; font-weight: 700; font-size: 19px; color: var(--ink); }
+.group-paper .group-code { width: 82%; margin: 10px auto 16px; }
+.group-id { margin-top: 12px; }
+.group-id b { font-size: 20px; margin-left: 6px; color: var(--ink); user-select: all; }
+.group-actions { display: flex; gap: 10px; padding: 16px; background: #fff; }
+.group-actions .btn { flex: 1; padding: 0 8px; }
+@media (max-width: 1040px), (max-height: 300px) {
+  html { --dock: calc(96px + env(safe-area-inset-bottom, 0px)); scroll-padding-bottom: var(--dock); }
+  body { padding: 0 0 var(--dock); }
+  .community {
+    inset: auto 0 0; width: auto; height: var(--dock); border-radius: 0;
+    padding: 6px var(--m) calc(6px + env(safe-area-inset-bottom, 0px)); display: flex; align-items: center; justify-content: flex-end;
+    gap: clamp(10px, 4vw, 36px); background: var(--ink); color: #fff;
+  }
+  .community-open { grid-template-columns: 84px auto; column-gap: clamp(10px, 4vw, 16px); row-gap: 0; text-align: left; }
+  .community-label { align-self: end; }
+  .community-number { align-self: start; }
+  .community-open:hover .community-label { color: var(--accent-tint); }
+  .community .group-code { grid-column: 1; grid-row: 1 / 3; border-width: 6px; }
+  .community .group-copy { margin: 0; width: auto; min-width: 86px; min-height: 42px; background: #fff; color: var(--ink); }
+  .community .group-copy:hover, .community .group-copy:focus-visible { background: var(--accent); }
+}
+@media (max-width: 520px) {
+  .community { justify-content: space-between; }
+}
 
 /* ---------- top: nav and hero ---------- */
 .top { padding: 0 var(--side); }
@@ -348,8 +410,9 @@ h3 { font-family: var(--serif); font-weight: 700; font-size: var(--t-h3); line-h
 .foot-meta a:hover { text-decoration: underline; }
 
 /* the three tickets get narrow just above the tablet break: a smaller stamp keeps clear of the IPs */
-@media (min-width: 1101px) and (max-width: 1320px) {
-  .case .stamp { width: 70px; height: 70px; top: 14px; right: 12px; }
+@media (min-width: 1101px) and (max-width: 1460px) {
+  .case-trigger { margin-bottom: 34px; }
+  .case .stamp { width: 70px; height: 70px; top: 10px; right: 12px; }
   .case .stamp b { font-size: 15px; }
 }
 
