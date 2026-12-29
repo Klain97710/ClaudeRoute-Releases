@@ -1,10 +1,12 @@
 <p align="center">
-  <picture>
-    <source media="(max-width: 520px) and (prefers-color-scheme: dark)" srcset="assets/route-pass-mobile-dark.png">
-    <source media="(max-width: 520px)" srcset="assets/route-pass-mobile-light.png">
-    <source media="(prefers-color-scheme: dark)" srcset="assets/route-pass-dark.png">
-    <img src="assets/route-pass-light.png" width="100%" alt="ClaudeRoute · Claude，只走这一条路。请求分流、出口守门、环境检测、一键同步。">
-  </picture>
+  <a href="https://klain97710.github.io/ClaudeRoute-Releases/">
+    <picture>
+      <source media="(max-width: 520px) and (prefers-color-scheme: dark)" srcset="assets/route-pass-mobile-dark.png">
+      <source media="(max-width: 520px)" srcset="assets/route-pass-mobile-light.png">
+      <source media="(prefers-color-scheme: dark)" srcset="assets/route-pass-dark.png">
+      <img src="assets/route-pass-light.png" width="100%" alt="访问 ClaudeRoute 官网 · Claude，只走这一条路。请求分流、出口守门、环境检测、一键同步。">
+    </picture>
+  </a>
 </p>
 
 <p align="center">
@@ -20,7 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/Klain97710/ClaudeRoute-Releases/releases/latest">更新说明</a> · <a href="#从导入到放行">快速上手</a> · <a href="#常见问题">常见问题</a> · <a href="https://github.com/Klain97710/ClaudeRoute-Releases/issues">问题反馈</a>
+  <a href="https://klain97710.github.io/ClaudeRoute-Releases/"><strong>官网</strong></a> · <a href="https://github.com/Klain97710/ClaudeRoute-Releases/releases/latest">更新说明</a> · <a href="#从导入到放行">快速上手</a> · <a href="#常见问题">常见问题</a> · <a href="https://github.com/Klain97710/ClaudeRoute-Releases/issues">反馈</a>
 </p>
 
 **ClaudeRoute 免费开源，无需注册。** 请自备代理订阅或节点，以及自己的 Claude 账号。Mac 需要 macOS 13 或更高版本，M 系列选 Apple 芯片版。大多数 Windows 电脑选 x64。
