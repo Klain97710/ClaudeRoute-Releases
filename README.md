@@ -22,7 +22,7 @@
 </p>
 
 <p align="center">
-  <a href="https://klain97710.github.io/ClaudeRoute-Releases/"><strong>官网</strong></a> · <a href="https://github.com/Klain97710/ClaudeRoute-Releases/releases/latest">更新说明</a> · <a href="#从导入到放行">快速上手</a> · <a href="#常见问题">常见问题</a> · <a href="https://github.com/Klain97710/ClaudeRoute-Releases/issues">反馈</a>
+  <a href="https://klain97710.github.io/ClaudeRoute-Releases/"><strong>官网</strong></a> · <a href="https://github.com/Klain97710/ClaudeRoute-Releases/releases/latest">更新说明</a> · <a href="#从导入到放行">快速上手</a> · <a href="#常见问题">常见问题</a> · <a href="#交流与反馈"><strong>交流群</strong></a>
 </p>
 
 **ClaudeRoute 免费开源，无需注册。** 请自备代理订阅或节点，以及自己的 Claude 账号。Mac 需要 macOS 13 或更高版本，M 系列选 Apple 芯片版。大多数 Windows 电脑选 x64。
@@ -100,6 +100,16 @@ ChatGPT、Codex 和 Gemini 也可以在「AI 分流」里单独选线路。只�
 
 </details>
 
+## 交流与反馈
+
+想讨论使用问题或分享配置经验？[加入 QQ 交流群](https://qm.qq.com/q/QhDpALC4sE)，也可以用 QQ 扫码或搜索群号 `798711103`。
+
+<p align="center">
+  <a href="https://qm.qq.com/q/QhDpALC4sE"><img src="assets/qq-group-ticket.png" width="272" alt="点击或用 QQ 扫码加入 ClaudeRoute 使用交流群，群号 798711103"></a>
+</p>
+
+报告故障请[提交 Issue](https://github.com/Klain97710/ClaudeRoute-Releases/issues/new)，附上系统、软件版本和复现步骤。在群里或 GitHub 分享截图、日志前，请遮住 IP、域名、订阅链接和账号信息。
+
 ## 开源致谢
 
 **感谢 [Licoy](https://github.com/Licoy) 和 [Quosparr](https://github.com/Licoy/Quosparr) 的每一位贡献者。** ClaudeRoute 的账号管理与额度监控基于 Quosparr 开发。打开面板就能看到 Codex 的 5 小时和每周剩余额度、Token 用量热力图，也能切换到 Claude、Gemini 或 Grok 查看额度。
@@ -128,7 +138,5 @@ ChatGPT、Codex 和 Gemini 也可以在「AI 分流」里单独选线路。只�
 </p>
 
 **源码与许可**　应用采用 [AGPL-3.0](https://www.gnu.org/licenses/agpl-3.0.html) 许可。在[对应版本的发布页](https://github.com/Klain97710/ClaudeRoute-Releases/releases)下载 `ClaudeRoute-<版本号>-source.zip`，里面包含应用源码、构建说明和第三方声明。GitHub 自动生成的 `Source code` 只包含本分发仓库的文件。
-
-**问题反馈**　[提交 Issue](https://github.com/Klain97710/ClaudeRoute-Releases/issues/new) 时请附上系统、软件版本和复现步骤。公开截图或日志前，请遮住 IP、域名、订阅链接和账号信息。
 
 <sub>ClaudeRoute 是独立开源项目，与 Anthropic 无关联。Claude 是 Anthropic 的商标。</sub>
