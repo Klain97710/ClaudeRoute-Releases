@@ -399,15 +399,15 @@ h3 { font-family: var(--serif); font-weight: 700; font-size: var(--t-h3); line-h
 
   .lineup { font-size: var(--t-body); }
   .lineup tbody tr:not(.group) { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-areas: "name name link" "a b b"; column-gap: 14px; padding: 8px 0; }
-  .lineup tbody th[scope="row"] { grid-area: name; width: auto; font-weight: 600; }
+  .lineup tbody th[scope="row"] { grid-area: name; align-self: center; width: auto; font-size: clamp(14px, 4.4vw, 16px); font-weight: 600; }
   .lineup td:nth-child(2), .lineup td:nth-child(3) { width: auto; font-size: var(--t-small); color: var(--muted); padding: 0; }
   .lineup td:nth-child(2) { grid-area: a; }
   .lineup td:nth-child(3) { grid-area: b; }
-  .lineup td:last-child { grid-area: name; justify-self: end; }
+  .lineup td:last-child { grid-area: link; justify-self: end; }
   .lineup .group th { padding-top: 32px; }
   .get-notes { grid-template-columns: minmax(0, 1fr); margin-top: 44px; }
 
-  .cta-link { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .cta-link { grid-template-columns: minmax(0, 1fr); min-height: 0; overflow: clip; }
   .cta-main { padding: 32px 24px 24px; }
   .cta-word { font-size: 15vw; }
   .cta-stub { border-left: 0; border-top: 2px dashed currentColor; flex-direction: row; align-items: center; padding: 22px 24px 26px; }
