@@ -1,5 +1,8 @@
 <p align="center">
-  <img src="assets/clauderoute.png" width="100%" alt="ClaudeRoute · 切换其他 AI 的线路，不打断 Claude。">
+  <picture>
+    <source media="(max-width: 600px)" srcset="assets/clauderoute-mobile.png">
+    <img src="assets/clauderoute.png" width="100%" alt="ClaudeRoute · 让 Claude 走你选的路。请求分流、出口守门、环境检测、一键同步。">
+  </picture>
 </p>
 
 <p align="center">
@@ -11,59 +14,20 @@
   <a href="https://github.com/Klain97710/ClaudeRoute-Releases/releases/latest">更新说明</a> · <a href="#快速上手">快速上手</a> · <a href="#开源致谢">开源致谢</a> · <a href="https://github.com/Klain97710/ClaudeRoute-Releases/issues">反馈问题</a>
 </p>
 
-**ClaudeRoute** 让 Claude 网页、桌面端和 Claude Code 共用你指定的线路。换网后自动核验出口，连接后可一键同步环境。在菜单栏或系统托盘即可查看剩余额度。
+**Claude 网页、桌面端和 Claude Code，共用你选的线路。** 导入自己的代理订阅，ClaudeRoute 会按规则分流请求。检测到换网时，先暂停 Claude 请求，核验出口后再恢复。连接后自动检查时区、语言和浏览器设置，有差异可一键同步。
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/home-dark.png">
-  <img src="assets/home-light.png" width="100%" alt="ClaudeRoute 网络概览，Claude 使用东京线路，通用流量使用旧金山线路，下方显示服务连通性与系统环境">
-</picture>
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/home-dark.png">
+    <img src="assets/home-light.png" width="100%" alt="ClaudeRoute 首页显示 Claude 指定线路、守门状态、出口核验结果和系统环境检查项">
+  </picture>
+</p>
 
-<p align="center"><sub>产品实景 · 截图中的节点、IP、延迟和额度均为演示数据</sub></p>
-
-## 换网后，Claude 出口变了吗？
-
-从办公室回到家，同一条线路的出口 IP 也可能变化。ClaudeRoute 检测到换网或唤醒后，会先暂停由它接管的 Claude 流量，再对照网页实测 IP 和绑定线路 IP。
-
-- **回到已确认的出口**，核验通过后自动恢复。
-- **两边都指向同一个新 IP**，你可以确认新出口，也可以切回原线路。
-- **两边不一致或检测结果不完整**，保持暂停，直到重新核验通过。关掉提示框不会放行。
-
-## 不同的 AI，各走哪条线？
-
-比如，Claude 留在东京，ChatGPT 走新加坡，Codex CLI 单独走大阪。只切换其他 AI 的独立线路时，Claude 无需重连。在「AI 分流」里展开服务就能按客户端选节点，无法识别的客户端跟随网页线路。
-
-<details>
-<summary><strong>查看 AI 分流界面</strong>　按服务或客户端分配节点</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/routes-dark.png">
-  <img src="assets/routes-light.png" width="100%" alt="AI 分流页展开 OpenAI，可分别为 ChatGPT、Codex 和 Codex CLI 设置线路">
-</picture>
-
-</details>
-
-<details>
-<summary><strong>查看连接检测界面</strong>　对照 Claude 出口、通用出口与本机直连 IP</summary>
-
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="assets/audit-dark.png">
-  <img src="assets/audit-light.png" width="100%" alt="连接检测页并排显示三个出口，以及 DNS、WebRTC、Claude Code CLI 和本机环境检查结果">
-</picture>
-
-</details>
-
-| 想做什么 | 从这里开始 |
-| --- | --- |
-| 换个节点试试 | 在「订阅与节点」里测速，点「分配给」选择服务。 |
-| 一次添加多个网站 | 在「地址规则」粘贴网址、域名或 IP，选好出口后统一应用。更新内置规则时保留个人配置。 |
-| 检查本机环境 | 连接后首页自动检查时区、语言和浏览器设置。先核对差异，再决定是否一键同步。 |
-| 追查某个请求 | 在「分流记录」搜索域名，对照预期和实际线路。日志仅保留在本机，最长 7 天，可手动导出。 |
+<p align="center"><sub>ClaudeRoute 实际界面 · 截图中的节点、IP、延迟和额度均为演示数据</sub></p>
 
 ## 快速上手
 
-1. **选安装包**　Mac 需要 macOS 13 或更高版本，M 系列选 Apple 芯片版。Windows 电脑通常选 x64，ARM 设备选 ARM64。
-2. **导入线路**　在「订阅与节点」添加订阅或手动节点。ClaudeRoute 不提供代理节点或 AI 账号。
-3. **连接并确认出口**　在「AI 分流」选好 Claude 和通用出口，回首页连接。按系统提示完成必要授权，首次核对出口后点「确认并使用」。
+Mac 需要 macOS 13 或更高版本，M 系列选 Apple 芯片版。Windows 电脑通常选 x64，ARM 设备选 ARM64。请自备代理节点和 Claude 账号。
 
 <details>
 <summary>安装、更新与文件校验</summary>
@@ -72,6 +36,72 @@
 - **Windows**　完整解压 ZIP，保留旁边的 `RunwayNetwork` 文件夹，再运行 `ClaudeRoute.exe`。当前便携包未使用 Authenticode 签名。
 - **已有用户**　可在应用内检查更新。有匹配的增量包时优先下载补丁。手动覆盖安装前，请先暂停 AI 请求并完全退出旧版。
 - **下载校验**　[最新版本 SHA-256 清单](https://github.com/Klain97710/ClaudeRoute-Releases/releases/latest/download/SHA256SUMS) · [全部历史版本](https://github.com/Klain97710/ClaudeRoute-Releases/releases)
+
+</details>
+
+### 1. 给 Claude 指定一条线路
+
+在「订阅与节点」导入订阅或添加节点，点节点旁的「分配给」→「Claude」，再点「应用更改」。回到首页连接，按系统提示完成必要授权。内置规则会将匹配的 Claude 请求送往指定线路，日常上网可以走另一个出口。
+
+想确认某个请求走了哪条路？打开「分流记录」搜索域名，就能对照预期线路和实际线路。
+
+### 2. 出口守门，换网后先核验
+
+从办公室回到家，即使节点名称没变，出口 IP 也可能变化。首次连接时，打开「核对 Claude 出口」，对照**网页实测 IP** 和**绑定线路 IP**。点「确认并使用」后，ClaudeRoute 会以这个出口为准。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/exit-dark.png">
+    <img src="assets/exit-light.png" width="584" alt="首次使用时，Claude 流量处于暂停状态。可核对网页实测 IP 和绑定线路 IP，再确认使用或切换线路">
+  </picture>
+</p>
+
+切换 Claude 线路、检测到换网或电脑唤醒时，ClaudeRoute 会先暂停它接管的 Claude 流量，再核验出口。
+
+- **还是原来的 IP**，两边都与上次确认的出口一致，自动恢复。
+- **两边都变成同一个新 IP**，由你决定确认新出口，还是切回原线路。
+- **两边不一致或结果不完整**，继续暂停。可以重新检测或切换线路，关掉提示框不会放行。
+
+### 3. 自动检测环境，一键同步
+
+如果 Claude 的出口在东京，电脑却还用着上海时区，首页就会标出这项差异。连接后，ClaudeRoute 会自动检查系统时区、语言与地区、浏览器语言、Chrome WebRTC 和 IPv6。
+
+点「一键同步」先预览目标设置，包括时区、语言、Chrome WebRTC 限制和 IPv6 开关。只有点「确认同步」才会修改设置。需要恢复原有配置时，在首页「系统环境」点「还原」。
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/sync-dark.png">
+    <img src="assets/sync-light.png" width="524" alt="同步前可预览目标时区、系统语言与地区、浏览器语言、Chrome WebRTC 和 IPv6 设置">
+  </picture>
+</p>
+
+<details>
+<summary><strong>查看连接检测界面</strong>　对照 Claude 出口、通用出口与本机直连 IP</summary>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/audit-dark.png">
+    <img src="assets/audit-light.png" width="100%" alt="连接检测页展示三个出口，以及 DNS、WebRTC、Claude Code CLI 和本机环境检查结果">
+  </picture>
+</p>
+
+</details>
+
+## 其他功能
+
+- **地址规则**　一次粘贴多个网址、域名或 IP，选好出口后统一应用。更新内置规则时保留个人配置。
+- **日志导出**　分流日志保存在本机，最长 7 天，可按需导出。
+- **其他 AI 分流**　也可以为 ChatGPT、Codex 或 Gemini 单独选路。只切换这些服务的独立线路时，Claude 无需重连。
+
+<details>
+<summary>查看其他 AI 的分流设置</summary>
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/routes-dark.png">
+    <img src="assets/routes-light.png" width="100%" alt="AI 分流页中可分别为 ChatGPT、Codex 和 Codex CLI 选择线路">
+  </picture>
+</p>
 
 </details>
 
