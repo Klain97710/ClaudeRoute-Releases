@@ -1,0 +1,351 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ClaudeRoute · 让 Claude 只走你选的线路</title>
+<meta name="description" content="ClaudeRoute 是免费开源的 macOS 和 Windows 客户端。它把 Claude 网页版、桌面端和 Claude Code 的请求送上你指定的代理线路，出口 IP 一变就先暂停核对，并检查时区、语言、WebRTC 和 IPv6 是否与出口一致。">
+<meta name="theme-color" content="#FF5824">
+<meta property="og:type" content="website">
+<meta property="og:title" content="ClaudeRoute · 让 Claude 只走你选的线路">
+<meta property="og:description" content="免费开源的 Claude 分流客户端：指定线路、出口守门、环境检测、一键同步。">
+<meta property="og:locale" content="zh_CN">
+<link rel="icon" type="image/svg+xml" href="assets/brand/Signal-C.svg">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/brand/favicon-48.png">
+<link rel="apple-touch-icon" href="assets/brand/apple-touch-icon.png">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/serif-700.woff2" crossorigin>
+<link rel="stylesheet" href="styles.css">
+<script>document.documentElement.classList.add('js')</script>
+<script src="main.js" defer></script>
+</head>
+<body>
+<a class="skip" href="#main">跳到正文</a>
+
+<header class="top" id="top">
+  <nav class="nav" aria-label="主导航">
+    <a class="logo" href="#top" aria-label="ClaudeRoute 首页"><img src="assets/brand/Signal-C.svg" width="26" height="26" alt=""><span>ClaudeRoute</span></a>
+    <ul class="nav-links">
+      <li><a href="#features">功能</a></li>
+      <li><a href="#guard">出口守门</a></li>
+      <li><a href="#faq">常见问题</a></li>
+    </ul>
+    <a class="btn btn--ink btn--sm" href="#download">下载</a>
+  </nav>
+  <div class="hero">
+    <div class="hero-copy">
+      <h1 class="lines">
+        <span class="line"><span data-line style="--i:0"><span class="latin">Claude</span>，</span></span>
+        <span class="line"><span data-line style="--i:1">只走这一条路。</span></span>
+      </h1>
+      <p class="lede">ClaudeRoute 是免费开源的 Mac 和 Windows 客户端。它把 Claude 网页版、桌面端和 Claude Code 的请求送上你指定的代理线路；出口 IP 一变，先暂停，核对清楚再放行。</p>
+      <div class="hero-actions">
+        <a class="btn btn--ink" href="#download">下载 Mac 版</a>
+        <a class="textlink" href="#download">Windows 版</a>
+      </div>
+      <p class="hero-meta">macOS 13 及以上 · Windows x64 / ARM64</p>
+    </div>
+    <div class="hero-panel">
+      <div class="ticket ticket--hero" data-ui>
+        <div class="ticket-body">
+          <div class="ticket-head"><b><img src="assets/brand/Signal-C.svg" width="18" height="18" alt="">Claude 线路凭证</b><span>核验 23:31</span></div>
+          <div class="trip">
+            <div><span>起点</span><b>这台 Mac</b></div>
+            <i class="trip-line" aria-hidden="true"></i>
+            <div><span>线路</span><b>东京 01</b></div>
+          </div>
+          <div class="ticket-grid">
+            <div><span>出口 IP</span><b class="num">203.0.113.14</b></div>
+            <div><span>延迟</span><b class="num num--sm">38 ms</b></div>
+          </div>
+        </div>
+        <div class="perf" aria-hidden="true"></div>
+        <div class="ticket-foot">
+          <p>与上次确认的出口一致</p>
+          <p class="env-line"><span>时区 <em>Asia/Tokyo</em></span><span>语言 <em>ja_JP</em></span><span>WebRTC <em>只走代理</em></span><span>IPv6 <em>已关闭</em></span></p>
+        </div>
+        <div class="stamp stamp--pass is-stamped" style="--rot:-16deg" aria-label="已放行"><b>已放行</b></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+
+<section class="intro" aria-labelledby="intro-title">
+  <h2 id="intro-title" data-reveal>线路和账号，<br>都是你自己的</h2>
+  <div class="intro-body">
+    <p class="statement" data-reveal style="--d:1">ClaudeRoute 不卖节点，也不用注册。它只做一件事：让 Claude 的请求走你选的那条线，路一变就先停下。</p>
+    <dl class="needs">
+      <div data-reveal style="--d:2"><dt>线路</dt><dd>你自己的代理订阅，或者几个节点</dd></div>
+      <div data-reveal style="--d:3"><dt>账号</dt><dd>你自己的 Claude 账号，照常在官方网站和 App 登录</dd></div>
+      <div data-reveal style="--d:4"><dt>电脑</dt><dd>macOS 13 及以上，或 Windows（x64、ARM64）</dd></div>
+    </dl>
+  </div>
+</section>
+
+<section class="features" id="features" aria-labelledby="features-title">
+  <div class="features-head">
+    <h2 id="features-title" data-reveal>它替你盯着四件事</h2>
+    <p data-reveal style="--d:1">分流和守门连上就生效，环境在连接后自动检查，检测随时可以再跑一遍。</p>
+  </div>
+
+  <article class="feat">
+    <h3 class="feat-name" data-reveal>分流</h3>
+    <div class="feat-text" data-reveal style="--d:1">
+      <p>把一个节点分给 Claude。网页、桌面端和 Claude Code 都走它，日常上网走另一个出口。</p>
+      <p class="feat-note">识别到 Claude 桌面端或原生 Claude Code 时，规则没收录的公网地址也会走 Claude 的线路。想核对某个请求，到「分流记录」里搜域名。</p>
+    </div>
+    <div class="vig" data-ui data-reveal style="--d:2">
+      <div class="vig-row"><i class="pip pip--accent"></i><span>Claude 网页 · 桌面端 · Claude Code</span><b>亚太专线 · 东京 01</b></div>
+      <div class="vig-row"><i class="pip"></i><span>其他网站</span><b>环球网络 · 旧金山 01</b></div>
+      <div class="vig-log"><span>分流记录</span><code>claude.ai</code><span class="ok">预期与实际一致</span></div>
+    </div>
+  </article>
+
+  <article class="feat">
+    <h3 class="feat-name" data-reveal>守门</h3>
+    <div class="feat-text" data-reveal style="--d:1">
+      <p>换网、唤醒或切换线路时，先暂停 Claude 的请求。网页实测 IP 和绑定线路 IP 对上了，才放行。</p>
+      <p class="feat-note">守门期间，命中规则的 Claude 请求不会改走你的本地网络。</p>
+    </div>
+    <div class="vig" data-ui data-reveal style="--d:2">
+      <p class="vig-title">检测到换网 · 核对 Claude 出口</p>
+      <div class="pair"><div><span>Claude 网页实测</span><b>198.51.100.27</b></div><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14m-5-5 5 5-5 5"/></svg><div class="pair-bound"><span>Claude 绑定线路</span><b>198.51.100.27</b></div></div>
+      <p class="vig-status vig-status--warn">出口换成了新 IP，Claude 请求暂停中</p>
+    </div>
+  </article>
+
+  <article class="feat">
+    <h3 class="feat-name" data-reveal>环境</h3>
+    <div class="feat-text" data-reveal style="--d:1">
+      <p>出口在东京，电脑却还是上海时区？首页会标出时区、语言、浏览器语言、WebRTC、IPv6 里对不上的项。</p>
+      <p class="feat-note">点「一键同步」先看预览，点「确认同步」才会改；想恢复原样，点「还原」。</p>
+    </div>
+    <div class="vig" data-ui data-reveal style="--d:2">
+      <div class="env-row is-diff"><span>系统时区</span><b>Asia/Shanghai <i>→</i> Asia/Tokyo</b></div>
+      <div class="env-row is-diff"><span>语言与地区</span><b>zh_CN <i>→</i> ja_JP</b></div>
+      <div class="env-row"><span>浏览器语言</span><b>ja-JP</b></div>
+      <div class="env-row"><span>Chrome WebRTC</span><b>只走代理</b></div>
+      <div class="env-row"><span>IPv6</span><b>已关闭</b></div>
+      <div class="vig-actions"><span class="ui-btn">还原</span><span class="ui-btn ui-btn--primary">一键同步</span></div>
+    </div>
+  </article>
+
+  <article class="feat">
+    <h3 class="feat-name" data-reveal>检测</h3>
+    <div class="feat-text" data-reveal style="--d:1">
+      <p>并排列出 Claude 出口、通用出口和本机直连 IP，顺带检查 DNS、WebRTC 和 Claude Code CLI。</p>
+      <p class="feat-note">IP 默认打码。评分和 DNS 检查要你在本次运行中授权后才会进行。</p>
+    </div>
+    <div class="vig" data-ui data-reveal style="--d:2">
+      <div class="ips">
+        <div class="ips-claude"><span>Claude 出口</span><b>203.0.•••.••</b></div>
+        <div><span>通用出口</span><b>198.51.•••.••</b></div>
+        <div><span>本机直连</span><b>192.0.•••.••</b></div>
+      </div>
+      <div class="chips"><span>DNS 已识别解析器</span><span>UDP 出口与 Claude 一致</span><span>Claude Code CLI 已安装</span></div>
+    </div>
+  </article>
+</section>
+
+<section class="guard" id="guard" aria-labelledby="guard-title">
+  <div class="guard-head">
+    <h2 id="guard-title" data-reveal>换了网络，<br>先停下来验票</h2>
+    <p data-reveal style="--d:1">从公司回到家，节点名字没变，出口 IP 可能已经换了。切换线路、检测到换网、电脑唤醒时，Claude 的请求先停在闸口。ClaudeRoute 核对两样东西：Claude 网页实测到的 IP，和绑定线路查到的 IP。</p>
+  </div>
+
+  <div class="guard-pick" data-reveal style="--d:2">
+    <span id="pick-label">选一种情况，看它怎么处理</span>
+    <div class="pick-buttons" role="group" aria-labelledby="pick-label">
+      <button type="button" class="pick" aria-controls="case-same" aria-pressed="true">还是原来的 IP</button>
+      <button type="button" class="pick" aria-controls="case-moved" aria-pressed="false">换成同一个新 IP</button>
+      <button type="button" class="pick" aria-controls="case-split" aria-pressed="false">两边对不上</button>
+    </div>
+  </div>
+
+  <div class="cases">
+    <article class="ticket case is-active" id="case-same" data-ui>
+      <div class="ticket-body">
+        <p class="case-trigger">电脑唤醒</p>
+        <div class="case-row"><span>网页实测</span><b>203.0.113.14</b></div>
+        <div class="case-row"><span>绑定线路</span><b>203.0.113.14</b></div>
+        <div class="case-row case-row--last"><span>上次确认</span><b>203.0.113.14</b></div>
+      </div>
+      <div class="perf" aria-hidden="true"></div>
+      <div class="ticket-foot">
+        <h3>两边都没变</h3>
+        <p>自动恢复。不弹窗，也不用你点什么。</p>
+      </div>
+      <p class="checking" aria-hidden="true">核对中…</p>
+      <div class="stamp stamp--pass is-stamped" style="--rot:-14deg"><b>已放行</b></div>
+    </article>
+
+    <article class="ticket case" id="case-moved" data-ui>
+      <div class="ticket-body">
+        <p class="case-trigger">检测到换网</p>
+        <div class="case-row"><span>网页实测</span><b>198.51.100.27</b></div>
+        <div class="case-row"><span>绑定线路</span><b>198.51.100.27</b></div>
+        <div class="case-row case-row--last"><span>上次确认</span><b>203.0.113.14</b></div>
+      </div>
+      <div class="perf" aria-hidden="true"></div>
+      <div class="ticket-foot">
+        <h3>两边一起变了</h3>
+        <p>继续暂停，等你决定：确认这个新出口，或者切回原来的线路。</p>
+      </div>
+      <p class="checking" aria-hidden="true">核对中…</p>
+      <div class="stamp stamp--warn is-stamped" style="--rot:9deg"><b>待确认</b></div>
+    </article>
+
+    <article class="ticket case" id="case-split" data-ui>
+      <div class="ticket-body">
+        <p class="case-trigger">切换线路</p>
+        <div class="case-row"><span>网页实测</span><b>203.0.113.14</b></div>
+        <div class="case-row"><span>绑定线路</span><b>198.51.100.27</b></div>
+        <div class="case-row case-row--last"><span>上次确认</span><b>203.0.113.14</b></div>
+      </div>
+      <div class="perf" aria-hidden="true"></div>
+      <div class="ticket-foot">
+        <h3>两边说法不一</h3>
+        <p>保持暂停，可以重新检测或换一条线路。关掉提示框也不会放行，检测结果不完整时同样如此。</p>
+      </div>
+      <p class="checking" aria-hidden="true">核对中…</p>
+      <div class="stamp stamp--stop is-stamped" style="--rot:-7deg"><b>不放行</b></div>
+    </article>
+  </div>
+</section>
+
+<section class="steps" id="steps" aria-labelledby="steps-title">
+  <div class="steps-head">
+    <h2 id="steps-title" data-reveal>从导入到放行</h2>
+    <p data-reveal style="--d:1">第一次用，大概这样走一遍。以后线路或网络一变，ClaudeRoute 会自己回到「核对出口」这一站。</p>
+  </div>
+  <ol class="metro">
+    <li class="stop" style="--s:0"><h3>导入订阅</h3><p>在「订阅与节点」粘贴你的订阅链接，或者手动添加节点。</p></li>
+    <li class="stop" style="--s:1"><h3>分给 Claude</h3><p>点节点旁的「分配给」，选「Claude」，再点「应用更改」。</p></li>
+    <li class="stop" style="--s:2"><h3>连接</h3><p>回到首页点「连接」，按系统提示完成授权。</p></li>
+    <li class="stop stop--key" style="--s:3"><h3>核对出口</h3><p>对照网页实测 IP 和绑定线路 IP，没问题就点「确认并使用」。换网后会回到这一站。</p></li>
+    <li class="stop" style="--s:4"><h3>同步环境</h3><p>点「一键同步」看预览，确认后才改；随时可以「还原」。</p></li>
+  </ol>
+  <div class="real">
+    <figure data-reveal>
+      <img class="dialog" src="assets/shots/exit-dialog.webp" width="512" height="226" loading="lazy" alt="ClaudeRoute 的核对 Claude 出口对话框：网页实测和绑定线路都是 203.0.113.14，可以重新检测、切换线路或确认并使用">
+      <figcaption>实际界面：核对 Claude 出口</figcaption>
+    </figure>
+    <figure data-reveal style="--d:1">
+      <img class="dialog" src="assets/shots/sync-dialog.webp" width="452" height="300" loading="lazy" alt="ClaudeRoute 的同步系统环境对话框：目标时区 Asia/Tokyo，系统语言 ja_JP，浏览器语言 ja-JP，WebRTC 只走代理，IPv6 已关闭">
+      <figcaption>实际界面：同步系统环境</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="get" id="download" aria-labelledby="get-title">
+  <h2 id="get-title" data-reveal>下载</h2>
+  <table class="lineup" data-reveal style="--d:1">
+    <caption class="sr-only">ClaudeRoute 安装包，均来自 GitHub 上的最新正式版本</caption>
+    <tbody>
+      <tr class="group"><th colspan="4" scope="colgroup">macOS</th></tr>
+      <tr>
+        <th scope="row">Apple 芯片（M 系列）</th><td>DMG 安装包</td><td>macOS 13 及以上</td>
+        <td><a href="https://github.com/Klain97710/ClaudeRoute-Releases/releases/latest/download/ClaudeRoute-macos-arm64.dmg">下载<span class="sr-only"> Apple 芯片版</span><svg class="i-down" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5"/></svg></a></td>
+      </tr>
+      <tr>
+        <th scope="row">Intel 处理器</th><td>DMG 安装包</td><td>macOS 13 及以上</td>
+        <td><a href="https://github.com/Klain97710/ClaudeRoute-Releases/releases/latest/download/ClaudeRoute-macos-x86_64.dmg">下载<span class="sr-only"> Intel 版</span><svg class="i-down" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5"/></svg></a></td>
+      </tr>
+      <tr class="group"><th colspan="4" scope="colgroup">Windows</th></tr>
+      <tr>
+        <th scope="row">x64（大多数电脑）</th><td>ZIP 便携包</td><td>解压后直接运行</td>
+        <td><a href="https://github.com/Klain97710/ClaudeRoute-Releases/releases/latest/download/ClaudeRoute-windows-amd64.zip">下载<span class="sr-only"> Windows x64 版</span><svg class="i-down" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5"/></svg></a></td>
+      </tr>
+      <tr>
+        <th scope="row">ARM64</th><td>ZIP 便携包</td><td>解压后直接运行</td>
+        <td><a href="https://github.com/Klain97710/ClaudeRoute-Releases/releases/latest/download/ClaudeRoute-windows-arm64.zip">下载<span class="sr-only"> Windows ARM64 版</span><svg class="i-down" viewBox="0 0 16 16" aria-hidden="true" focusable="false"><path d="M8 2.5v10M3.5 8.5 8 13l4.5-4.5"/></svg></a></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="get-notes">
+    <p data-reveal style="--d:2"><strong>Mac 第一次打开</strong>目前用 Apple Development 签名，没有经过 Apple 公证。如果提示无法验证开发者，到「系统设置 → 隐私与安全性」里选择「仍要打开」。</p>
+    <p data-reveal style="--d:3"><strong>Windows</strong>完整解压 ZIP，让 RunwayNetwork 文件夹和 ClaudeRoute.exe 留在一起。便携包没有 Authenticode 签名，SmartScreen 拦下时点「更多信息」，再点「仍要运行」。</p>
+    <p data-reveal style="--d:4"><strong>已经在用</strong>在应用里检查更新就行，有增量包时会优先下载补丁。手动覆盖安装前，先暂停 AI 请求并完全退出旧版。</p>
+  </div>
+</section>
+
+<section class="faq" id="faq" aria-labelledby="faq-title">
+  <div class="faq-side"><h2 id="faq-title" data-reveal>常见问题</h2></div>
+  <div class="faq-list">
+    <div class="qa">
+      <h3 data-reveal>要花钱吗？</h3>
+      <div class="answer" data-reveal style="--d:1"><p>ClaudeRoute 本身免费，源码以 AGPL-3.0 公开。代理线路和 Claude 订阅的钱，照常付给各自的服务商。</p></div>
+    </div>
+    <div class="qa">
+      <h3 data-reveal>没有代理订阅能用吗？</h3>
+      <div class="answer" data-reveal style="--d:1"><p>不能。ClaudeRoute 不提供节点，它管理的是你已经有的订阅和节点。</p></div>
+    </div>
+    <div class="qa">
+      <h3 data-reveal>用了就不会被限制吗？</h3>
+      <div class="answer" data-reveal style="--d:1"><p>不能保证。它能做到的是：命中规则的 Claude 请求只走你指定的线路，出口一变先暂停，系统环境和出口保持一致。账号会不会受限由 Anthropic 决定；你所在的地区能不能用 Claude、用法是否符合它的使用条款，需要你自己确认。</p></div>
+    </div>
+    <div class="qa">
+      <h3 data-reveal>换了网络，Claude 打不开了？</h3>
+      <div class="answer" data-reveal style="--d:1"><p>多半是出口守门在等你确认。打开 ClaudeRoute 首页，按提示确认新出口，或者切回原来的线路。</p></div>
+    </div>
+    <div class="qa">
+      <h3 data-reveal>同步环境会改哪些设置？能改回去吗？</h3>
+      <div class="answer" data-reveal style="--d:1"><p>只改预览里列出的几项：系统时区、语言与地区、浏览器语言、Chrome WebRTC 和 IPv6。不点「确认同步」，什么都不会改。想恢复原样，在首页「系统环境」里点「还原」。</p></div>
+    </div>
+    <div class="qa">
+      <h3 data-reveal>它会连到哪些地址？能看到我的对话吗？</h3>
+      <div class="answer" data-reveal style="--d:1">
+        <p>ClaudeRoute 没有自己的服务器，也没有账号系统。它会访问的地方只有这些：</p>
+        <ul>
+          <li>你的订阅地址和节点服务器</li>
+          <li>核对出口时：claude.ai 的 trace 页、ipinfo.io 和 ipify</li>
+          <li>检查更新和内置规则：GitHub 上的 ClaudeRoute-Releases 仓库</li>
+          <li>额度面板：各 AI 服务的官方接口</li>
+          <li>重置动态：didcodexreset.com 和 agyreset.com 的公开状态，可以关掉</li>
+          <li>连接检测里的评分和 DNS 检查：要你在本次运行中授权后才会进行</li>
+        </ul>
+        <p>它不解密 HTTPS，看不到你和 Claude 的对话。分流日志只存在本机，最多保留 7 天；首页显示的 IP 默认打码。</p>
+      </div>
+    </div>
+    <div class="qa">
+      <h3 data-reveal>除了 Claude，还能分流别的 AI 吗？</h3>
+      <div class="answer" data-reveal style="--d:1"><p>可以。ChatGPT、Codex、Gemini 能分别选线路，只改它们的线路时，Claude 不用重连。面板里还能看 Codex 的 5 小时和每周剩余额度、Token 用量热力图，也能切到 Claude、Gemini、Grok 查额度。这部分基于开源项目 Quosparr。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="cta" aria-labelledby="cta-word">
+  <a class="cta-link" href="https://github.com/Klain97710/ClaudeRoute-Releases/releases/latest">
+    <div class="cta-main">
+      <h2 class="cta-word" id="cta-word">免费下载</h2>
+    </div>
+    <div class="cta-stub">
+      <svg class="cta-arrow" viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M12 36 36 12M16 12h20v20"/></svg>
+      <div>
+        <p class="cta-note">打开 GitHub 上的最新版本，选你的系统。不用注册，不收费。</p>
+        <p class="cta-meta">macOS 13 及以上<br>Windows x64 / ARM64</p>
+      </div>
+    </div>
+  </a>
+</section>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-top">
+    <a class="logo logo--small" href="#top"><img src="assets/brand/Signal-C-Reverse.svg" width="22" height="22" alt=""><span>ClaudeRoute</span></a>
+    <p>免费开源的 Claude 分流客户端，<br>macOS 与 Windows 可用。</p>
+    <p>独立开源项目，与 Anthropic 无关联。<br>Claude 是 Anthropic 的商标。</p>
+    <a class="foot-up" href="#top">回到顶部</a>
+  </div>
+  <a class="foot-line" href="https://github.com/Klain97710/ClaudeRoute-Releases/issues">在 GitHub<br>提交反馈</a>
+  <p class="foot-hint">公开截图或日志前，请遮住 IP、域名、订阅链接和账号信息。</p>
+  <div class="foot-meta">
+    <p><a href="https://github.com/Klain97710/ClaudeRoute-Releases/releases/latest">更新说明</a> · <a href="https://github.com/Klain97710/ClaudeRoute-Releases/releases">历史版本</a> · <a href="https://www.gnu.org/licenses/agpl-3.0.html">AGPL-3.0</a></p>
+    <p>账号与额度面板基于 <a href="https://github.com/Licoy/Quosparr">Quosparr</a> · 代理内核 <a href="https://github.com/MetaCubeX/mihomo">Mihomo</a> · 界面 <a href="https://github.com/egoist/mygo">mygo</a> · 标题字体 <a href="https://github.com/notofonts/noto-cjk">Noto Serif SC</a>（OFL）</p>
+    <p>© 2026 ClaudeRoute</p>
+  </div>
+</footer>
+</body>
+</html>
